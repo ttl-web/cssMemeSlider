@@ -110,3 +110,13 @@ p {
   background-color: transparent;
   border-color: #fff;
 }
+
+@media screen and (max-width: 380px) {
+  .slider-footer {
+		flex-direction: column-reverse;
+		gap: 25px;
+	}
+	.slider__nav {
+		margin: 0 auto;
+	}
+}
