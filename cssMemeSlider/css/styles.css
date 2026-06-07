@@ -1,0 +1,112 @@
+body {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #fff;
+}
+p {
+  margin: 0;
+}
+.main {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+}
+.slider {
+  width: calc(1000px / 16px * 1rem);
+  background-color: #25282a;
+  padding: 30px 15px 100px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.slider__radio {
+  display: none;
+}
+.carousel__img {
+  width: 95%;
+  border-radius: calc(10px / 16px * 1rem);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.5);
+  display: none;
+}
+.carousel {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  justify-content: center;
+  height: 100%;
+}
+.slider-footer {
+  display: flex;
+  justify-content: space-between;
+  width: 95%;
+  margin: 0 auto;
+}
+.slider-caption p {
+  display: none;
+}
+
+.slider__nav {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+  background-color: #7faae8;
+  cursor: pointer;
+  margin-right: calc(10px / 16px * 1rem);
+  border: none;
+}
+.dot:hover {
+  background-color: #fff;
+}
+.dot:active {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+.dot:last-child {
+  margin-right: 0;
+}
+#slide1:checked ~ .carousel .carousel__img:nth-of-type(1) {
+  display: block;
+}
+#slide2:checked ~ .carousel .carousel__img:nth-of-type(2) {
+  display: block;
+}
+#slide3:checked ~ .carousel .carousel__img:nth-of-type(3) {
+  display: block;
+}
+#slide4:checked ~ .carousel .carousel__img:nth-of-type(4) {
+  display: block;
+}
+
+#slide1:checked ~ .slider-footer .slider-caption p:nth-of-type(1) {
+  display: block;
+}
+#slide2:checked ~ .slider-footer .slider-caption p:nth-of-type(2) {
+  display: block;
+}
+#slide3:checked ~ .slider-footer .slider-caption p:nth-of-type(3) {
+  display: block;
+}
+#slide4:checked ~ .slider-footer .slider-caption p:nth-of-type(4) {
+  display: block;
+}
+
+#slide1:checked ~ .slider-footer .slider__nav label[for='slide1'],
+#slide2:checked ~ .slider-footer .slider__nav label[for='slide2'],
+#slide3:checked ~ .slider-footer .slider__nav label[for='slide3'],
+#slide4:checked ~ .slider-footer .slider__nav label[for='slide4'] {
+  background-color: transparent;
+  border: 2px solid #7faae8;
+}
+
+#slide1:checked ~ .slider-footer .slider__nav label[for='slide1']:hover,
+#slide2:checked ~ .slider-footer .slider__nav label[for='slide2']:hover,
+#slide3:checked ~ .slider-footer .slider__nav label[for='slide3']:hover,
+#slide4:checked ~ .slider-footer .slider__nav label[for='slide4']:hover {
+  background-color: transparent;
+  border-color: #fff;
+}
